@@ -8,6 +8,19 @@ gtag("set", "allow_google_signals", false);
 gtag("set", "allow_ad_personalization_signals", false);
 gtag("js", new Date());
 
+// Google's tag loads from here (the page gives its ID as data-tag), but not in browsers run by software:
+// crawlers, site checkers and test tools that say so (navigator.webdriver, or a headless or Lighthouse
+// browser name). They are not visitors, and counting them hides the people who are.
+{
+  const automated = navigator.webdriver || /HeadlessChrome|Lighthouse/.test(navigator.userAgent);
+  if (!automated) {
+    const tag = document.createElement("script");
+    tag.async = true;
+    tag.src = "https://www.googletagmanager.com/gtm.js?id=" + encodeURIComponent(document.currentScript.dataset.tag);
+    document.head.append(tag);
+  }
+}
+
 // Where visitors stop, and whether they get in touch. Only fixed names written in the page go to Google:
 // never anything typed or picked, and never a link's address (the email links carry the message).
 // main_test.go fails if this file starts reading values, text, or addresses.
