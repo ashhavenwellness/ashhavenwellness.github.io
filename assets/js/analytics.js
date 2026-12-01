@@ -9,10 +9,11 @@ gtag("set", "allow_ad_personalization_signals", false);
 gtag("js", new Date());
 
 // Google's tag loads from here (the page gives its ID as data-tag), but not in browsers run by software:
-// crawlers, site checkers and test tools that say so (navigator.webdriver, or a headless or Lighthouse
-// browser name). They are not visitors, and counting them hides the people who are.
+// crawlers, site checkers and test tools that say so (navigator.webdriver, or a headless, Lighthouse or
+// Googlebot browser name). They are not visitors, and counting them hides the people who are.
+// Googlebot runs pages it crawls and was counted once as a Google search visit (December 1, 2026).
 {
-  const automated = navigator.webdriver || /HeadlessChrome|Lighthouse/.test(navigator.userAgent);
+  const automated = navigator.webdriver || /HeadlessChrome|Lighthouse|Googlebot/.test(navigator.userAgent);
   if (!automated) {
     const tag = document.createElement("script");
     tag.async = true;
